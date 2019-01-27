@@ -2,9 +2,9 @@ The Pins that can be used are limited by the hardware of the Pi and will vary ba
 
 Controller | GPIO | WiringPI | Physical
 --- | --- | --- | ---
-PWM1 | Gpio18 | WiPi1 | Phys12
+PWM0 | Gpio18 | WiPi1 | Phys12
 | | Gpio12 | WiPi26 | Phys32
-PWM2 | Gpio13 | WiPi23 | Phys33
+PWM1 | Gpio13 | WiPi23 | Phys33
 | | Gpio19 | WiPi24 | Phys35
 PCM | Gpio21 | WiPi29 | Phys40
 SPI | Gpio10 | WiPi12 | Phys19
