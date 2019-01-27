@@ -49,8 +49,7 @@ Parameter | Description | Default | Example
 **max_in** | Max for input color scale - .Net [Color](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.color?view=netcore-2.2) struct uses 8-bit colors. | DEFAULT_COLOR_IN_MAX | 255
 **max_out** | Max for output color scale - some LED strips only support 7-bit colors, this should be set to 127 for those strips | DEFAULT_COLOR_OUT_MAX | 255
 
-Returns **TRUE** if successful, other returns **FALSE**. This can only be called before device initialization.
-
+Returns **TRUE** if successful, other returns **FALSE**.
 Create a Gamma Correction Map that adjust the colors when using PWM to control the LED strips.  See [Gamma Correction Issue](https://learn.adafruit.com/led-tricks-gamma-correction/the-issue) for more information on the issue.  Gamma correction is not necessary when using PCM or SPI to control the LED Strips. 
 
 ---
@@ -80,6 +79,6 @@ Parameter | Type | Description | Default | Example
 
 *Should only be used with 40-PIN models. Uses preferred GPIO pin based on controller type. Uses default values for non-listed options.*
 
-Returns a new [Controller](controller-class) object if successful. Returns **null** if the object cannot be created or the device has already been initialized.
+Returns a new [Controller](controller-class) object if successful. Returns **null** if the object cannot be created.
 
 The LED strips can be controlled using various methods. Two LED strips can be controlled when using PWM. Only one strip can be controlled using PCM or SPI.  Before deciding which method to use, review the [limitations](https://github.com/jgarff/rpi_ws281x#limitations) of each outlined in the native library documentation.  You cannot use two controllers at the same time.
