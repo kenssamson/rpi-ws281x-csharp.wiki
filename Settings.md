@@ -1,7 +1,7 @@
 # Settings Class
 Contains the configuration information for controlling the LEDs.
 
-[Home](https://github.com/kenssamson/rpi-ws281x-csharp/wiki)
+[Home](wiki)
 ## Properties
 
 ### Target Frequency 
