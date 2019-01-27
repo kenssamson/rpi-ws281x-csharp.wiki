@@ -66,6 +66,6 @@ SetAll(Color color)
 ```
 Parameter | Type | Description 
 --- | --- | ---
-color | [Color] | Color to apply
+color | [Color](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.color?view=netcore-2.2) | Color to apply
 
 Sets all LEDs to the specified Color.
