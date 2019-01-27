@@ -59,7 +59,7 @@ Parameter | Type | Description | Default | Example
 **stripType** | [StripType](strip-type-enum) | Type of LED strip | Unknown | WS2811_STRIP_RGB
 **controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | PWM0 |PWM1
 **brightness** | byte | Maximum LED brightness | 255 | 127
-**invert** | bool | Set to true if led power is wired backwards | false | true
+**invert** | bool | When using NPN transistor level shifts, set to true to invert the signal | false | true
 
 Returns a new [Controller](controller-class) object if successful. Returns **null** if the object cannot be created or the device has already been initialized.
 
