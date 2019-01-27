@@ -22,7 +22,7 @@ Parameter | Description
 --- | ---
 color | The [Color](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.color?view=netcore-2.2) to be applied to the all the LEDs
 
-Applies the Color value to all the LEDs on the strip. Execute the [Render](../ws281x-class#render) procedure in the device class to apply the change.
+Applies the Color value to all the LEDs on the strip. Execute the [Render](ws281x-class#render) procedure in the device class to apply the change.
 
 ---
 ### SetLEDColor
@@ -34,4 +34,4 @@ Parameter | Description
 ledID | the LED to be updated with the new color (0 based index)
 color | The [Color](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.color?view=netcore-2.2) to be applied to the selected LED
 
-Applies the Color value to the selected LED on the strip. Execute the [Render](../ws281x-class#render) procedure in the device class to apply the change.
+Applies the Color value to the selected LED on the strip. Execute the [Render](ws281x-class#render) procedure in the device class to apply the change.
