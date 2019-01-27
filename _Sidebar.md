@@ -1,5 +1,7 @@
 API Reference
 ----
+[Home](home)
+
 ### Classes
 [LED](led-class)  
 [Controller](controller-class)  
