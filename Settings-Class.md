@@ -48,18 +48,30 @@ Create a Gamma Correction Map that adjust the colors when using PWM to control t
 
 ---
 ### AddController
+#### Option One
 ```cs
 Controller AddController(int ledCount, Pin pin, StripType stripType, ControllerType controllerType, byte brightness, bool invert)
 ```
-
 Parameter | Type | Description | Default | Example
 --- | --- | --- | --- | ---
 **ledCount** | int | Number of LEDs on strip | _required_ | 10
 **pin** | [Pin](pin-enum) | Pin used to communicate with the strip | _required_ | Gpio18
-**stripType** | [StripType](strip-type-enum) | Type of LED strip | Unknown | WS2811_STRIP_RGB
+**stripType** | [StripType](strip-type-enum) | Defines the ordering of the colors | Unknown | WS2811_STRIP_RGB
 **controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | PWM0 |PWM1
-**brightness** | byte | Maximum LED brightness | 255 | 127
+**brightness** | byte | Sets the brightness of the LEDs (0 = darkest, 255 = brightest) | 255 | 255
 **invert** | bool | When using NPN transistor level shifts, set to true to invert the signal | false | true
+
+#### Option Two
+```cs
+Controller AddController(ControllerType controllerType, int ledCount, StripType stripType)
+```
+Parameter | Type | Description | Default | Example
+--- | --- | --- | --- | ---
+**controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | *required* |PWM1
+**ledCount** | int | Number of LEDs on strip | _required_ | 10
+**stripType** | [StripType](strip-type-enum) | Defines the ordering of the colors | Unknown | WS2811_STRIP_RGB
+
+*Should only be used with 40-PIN models. Uses preferred GPIO pin based on controller type. Uses default values for non-listed options.*
 
 Returns a new [Controller](controller-class) object if successful. Returns **null** if the object cannot be created or the device has already been initialized.
 
