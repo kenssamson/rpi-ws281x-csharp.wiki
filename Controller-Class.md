@@ -1,7 +1,7 @@
 Allows for easy updating to the LED Pixel Strip connected to the controller.  Changes made to the LED strip are performed the next time the Render(ws281x-class#render) procedure in the device classed is executed.
 
 ### Procedures
-[SetAllColor](#SetAllColor) | [SetLEDColor](#SetLEDColor) | [Reset](#Reset)
+[SetAll](#SetAll) | [SetLED](#SetLED) | [Reset](#Reset)
 
 ---
 ## Properties
@@ -18,9 +18,9 @@ Invert | bool | Indicates if the signal is being inverted when sent to the LED S
 
 ## Procedures
 
-### SetAllColor
+### SetAll
 ```cs
-void SetAllColor(Color color)
+void SetAll(Color color)
 ```
 Parameter | Description
 --- | ---
@@ -29,9 +29,9 @@ color | The [Color](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.c
 Applies the Color value to all the LEDs on the strip. Execute the [Render](ws281x-class#render) procedure in the device class to apply the change.
 
 ---
-### SetLEDColor
+### SetLED
 ```cs
-void SetLEDColor(int ledID, Color color)
+void SetLED(int ledID, Color color)
 ```
 Parameter | Description
 --- | ---
