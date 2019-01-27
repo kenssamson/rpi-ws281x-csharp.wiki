@@ -1,6 +1,7 @@
 API Reference
 ----
 ### Classes
+[LED](led-class)  
 [Controller](controller-class)  
 [Settings](settings-class)
 
