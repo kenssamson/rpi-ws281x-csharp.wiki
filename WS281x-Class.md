@@ -14,13 +14,18 @@ settings | [Settings](settings-class) | Configuration settings for the LED Pixel
 
 Initializes the device using the provided settings. Throws a [WS281xException](ws281xexception-class) if an error occurs during the initialization.
 
-**Example**
+<details>
+<summary><b>Example</b></summary>
+
 ```cs
 Settings settings = Settings.CreateDefaultSettings();
 settings.AddController(ControllerType.PWM0, 10);
 
 using(WS281x device = new WS281x(settings)) { }
 ```
+
+</details>
+
 
 ## Procedures
 
@@ -34,10 +39,15 @@ Parameter | Type | Description | Default | Example
 
 Get a reference to an existing [Controller](controller-class).  Returns **null** if the controller doesn't exist.
 
-**Example**
+<details>
+<summary><b>Example</b></summary>
+
 ```cs
 Controller controller = device.GetController(ControllerType.PWM0);
 ```
+
+</details>
+
 
 ---
 ### Render
@@ -46,11 +56,16 @@ Render()
 ```
 Applies any changes made to the controllers and updates LED Pixel Strips to show the result. Throws a [WS281xException](ws281xexception-class) if an error occurs during the rendering.
 
-**Example**
+<details>
+<summary><b>Example</b></summary>
+
 ```cs
 device.GetController(ControllerType.PWM0).SetLED(0, Color.Blue);
 device.Render()
 ```
+
+</details>
+
 
 ---
 ### Reset
