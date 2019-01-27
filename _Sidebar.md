@@ -1,7 +1,7 @@
 API Reference
 ----
 ### Classes
-[Controller](controller-class)
+[Controller](controller-class)  
 [Settings](settings-class)
 
 ### Enums
