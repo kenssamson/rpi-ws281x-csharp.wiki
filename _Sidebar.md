@@ -5,4 +5,5 @@ Contents
 
 ### Enums
 [Pins](pin-enum)  
-[Controllers](controller-enum)
+[Controller Types](controller-type-enum)
+[Strip Types](strip-type-enum)
