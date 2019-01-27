@@ -57,7 +57,7 @@ Parameter | Type | Description | Default | Example
 **ledCount** | int | Number of LEDs on strip | _required_ | 10
 **pin** | [Pin](pin-enum) | Pin used to communicate with the strip | _required_ | Gpio18
 **stripType** | [StripType](strip-type-enum) | Type of LED strip | Unknown | WS2811_STRIP_RGB
-**controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | PWM1 |PWM2
+**controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | PWM0 |PWM1
 **brightness** | byte | Maximum LED brightness | 255 | 127
 **invert** | bool | Set to true if led power is wired backwards | false | true
 
@@ -73,6 +73,6 @@ Controller GetController(ControllerType controllerType)
 ```
 Parameter | Type | Description | Default | Example
 --- | --- | --- | --- | ---
-**controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | PWM1 |PWM2
+**controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | PWM0 |PWM1
 
 Get a reference to an existing [Controller](controller-class).  Returns **null** if the controller doesn't exist.
