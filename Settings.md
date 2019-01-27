@@ -1,24 +1,74 @@
 # Settings Class
-Contains the configuration information for controlling the LEDs.
+Configuration Settings for initializing the LED Strip
 
-[[Home|home]]
-## Properties
+## Constants
 
-### Target Frequency 
-Refer to the LED Strip documentation to determine the proper Signal rate. The basic range should be somewhere between 400kHz and 800kHz.  **The default is 800kHz.** This value is stored in Hz so 800000 is 800kHz.  The lower the Signal Rate, the slower the pulse rate for the LEDs. When connecting an LED directly to the device, the default value works fine.
+Name | Value | Description
+--- | --- | ---
+DEFAULT_TARGET_FREQ | 800000 | Target Frequency (aka Signal Rate) controls how fast the LED changes color
+DEFAULT_DMA_CHANNEL | 10 | DMA channel used to communicate with the LED strip.
+DEFAULT_GAMMA_CORRECTION | 2.8 | Adjust the appearence of some colors.
+DEFAULT_COLOR_IN_MAX | 255 | Defines number of colors used when setting the LED
+DEFAULT_COLOR_OUT_MAX | 255 | Defines number of colors the LED strip supports 
 
-### DMA Channel
-Refer to the LED Strip documentation to determine if it requires a specific DMA Channel to use. For example, **using DMA channel 5 [will cause](https://github.com/jgarff/rpi_ws281x/issues/224) filesystem corruption** on the Raspberry Pi 3 Model B.  ***The default channel is 10.*** This should be safe for the current version of the boards but may change in future releases.
+## Constructor
 
-### Gamma Correction
-Using PWM to control the color of the LED can cause some colors to not appear correctly.  Gamma correction adjusts the brightness of the colors so our eyes can detect the color.  There is great documentation about the issue and the fix on the adafruit.com website - [LED Tricks: Gamma Correction](https://learn.adafruit.com/led-tricks-gamma-correction/).  This value adjust the amount of brightness.  A value of 1.0 will turn off gamma correction. **The default is 2.8.**
+### Class Constructor
+```cs
+Settings(unit frequency, int dmaChannel)
+```
+
+Parameter | Description | Default | Example
+--- | --- | --- | ---
+**frequency** | Frequency (aka Signal Rate) controls how fast the LED changes colors.  A lower signal rate will cause the LEDs to change slower.  Recommended range is between 400kHz and 800kHz. | DMA_TARGET_FREQ | 800000
+**dmaChannel** | DMA channel used to communicate with LED strip. The DMA channel should not be used by other devices or issues may occur. | DEFAULT_DMA_CHANNEL | 10
+
+---
+### Static Constructor
+```cs
+Settings Settings.CreateDefaultSettings()
+```
+Uses the default settings for frequency, dmaChannel, and gamma correction.
 
 ## Procedures
 
-### CreateDefaultSettings()
-Using this static method will configure the device to use the default settings.
-* Target Frequency: 800 kHz
-* DMA Channel: 10
-* Gamma Correction Factor: 2.8
+### SetGammaCorrection
+```cs
+void SetGammaCorrection(float gamma, int max_in, int max_out)
+```
 
+Parameter | Description | Default | Example
+--- | --- | --- | ---
+**gamma** | Gamma correction factor used to correct how colors appear. A value of 1.0 or lower removes any gamma correction. | DEFAULT_GAMMA_CORRECTION | 2.8
+**max_in** | Max for input color scale - .Net [Color](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.color?view=netcore-2.2) struct uses 8-bit colors. | DEFAULT_COLOR_IN_MAX | 255
+**max_out** | Max for output color scale - some LED strips only support 7-bit colors, this should be set to 127 for those strips | DEFAULT_COLOR_OUT_MAX | 255
 
+Create a Gamma Correction Map that adjust the colors when using PWM to control the LED strips.  See [Gamma Correction Issue](https://learn.adafruit.com/led-tricks-gamma-correction/the-issue) for more information on the issue.  Gamma correction is not necessary when using PCM or SPI to controll the LED Stips 
+
+---
+### AddController
+```cs
+Controller AddController(int ledCount, Pin pin, StripType stripType, ControllerType controllerType, byte brightness, bool invert)
+```
+
+Parameter | Type | Description | Default | Example
+--- | --- | --- | --- | ---
+**ledCount** | int | Number of LEDs on strip | _required_ | 10
+**pin** | [Pin](pin-enum) | Pin used to communicate with the strip | _required_ | Gpio18
+**stripType** | [StripType](strip-type-enum) | Type of LED strip | Unknown | WS2811_STRIP_RGB
+**controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | PWM1 |PWM2
+**brightness** | byte | Maximum LED brightness | 255 | 127
+**invert** | bool | Set to true if led power is wired backwards | false | true
+
+The LED strips can be controlled using various methods. Two LED strips can be controlled when using PWM. Only one strip can be controlled using PCM or SPI.  Before deciding which method to use, review the [limitations](https://github.com/jgarff/rpi_ws281x#limitations) of each outlined in the native library documentation.
+
+---
+### GetController
+```cs
+Controller GetController(ControllerType controllerType)
+```
+Parameter | Type | Description | Default | Example
+--- | --- | --- | --- | ---
+**controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | PWM1 |PWM2
+
+Get a reference to an existing [Controller](controller-class).  Returns **null** if the controller doesn't exist.
