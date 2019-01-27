@@ -2,7 +2,7 @@ Used to catch any errors that occur in the native library code during initializa
 
 The following table lists the errors captured by this exception.
 
-ErrorNumber | ErrorCode | ErrorDescription
+Error Number | Error Code | Error Message
 ---: | --- | ---
 -1 | WS2811_ERROR_GENERIC | Generic failure
 -2 | WS2811_ERROR_OUT_OF_MEMORY | Out of memory
