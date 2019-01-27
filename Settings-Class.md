@@ -1,4 +1,4 @@
-Configuration Settings for initializing the LED Strip
+Configuration Settings for initializing an LED Strip
 
 ## Constants
 
@@ -33,7 +33,7 @@ Uses the default settings for frequency, dmaChannel, and gamma correction.
 
 ### SetGammaCorrection
 ```cs
-void SetGammaCorrection(float gamma, int max_in, int max_out)
+bool SetGammaCorrection(float gamma, int max_in, int max_out)
 ```
 
 Parameter | Description | Default | Example
@@ -42,7 +42,9 @@ Parameter | Description | Default | Example
 **max_in** | Max for input color scale - .Net [Color](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.color?view=netcore-2.2) struct uses 8-bit colors. | DEFAULT_COLOR_IN_MAX | 255
 **max_out** | Max for output color scale - some LED strips only support 7-bit colors, this should be set to 127 for those strips | DEFAULT_COLOR_OUT_MAX | 255
 
-Create a Gamma Correction Map that adjust the colors when using PWM to control the LED strips.  See [Gamma Correction Issue](https://learn.adafruit.com/led-tricks-gamma-correction/the-issue) for more information on the issue.  Gamma correction is not necessary when using PCM or SPI to controll the LED Stips 
+Returns **TRUE** if successful, other returns **FALSE**. This can only be called before device initialization.
+
+Create a Gamma Correction Map that adjust the colors when using PWM to control the LED strips.  See [Gamma Correction Issue](https://learn.adafruit.com/led-tricks-gamma-correction/the-issue) for more information on the issue.  Gamma correction is not necessary when using PCM or SPI to control the LED Strips. 
 
 ---
 ### AddController
@@ -59,7 +61,10 @@ Parameter | Type | Description | Default | Example
 **brightness** | byte | Maximum LED brightness | 255 | 127
 **invert** | bool | Set to true if led power is wired backwards | false | true
 
-The LED strips can be controlled using various methods. Two LED strips can be controlled when using PWM. Only one strip can be controlled using PCM or SPI.  Before deciding which method to use, review the [limitations](https://github.com/jgarff/rpi_ws281x#limitations) of each outlined in the native library documentation.
+Returns a new [Controller](controller-class) object if successful. Returns **null** if the object cannot be created or the device has already been initialized.
+
+The LED strips can be controlled using various methods. Two LED strips can be controlled when using PWM. Only one strip can be controlled using PCM or SPI.  Before deciding which method to use, review the [limitations](https://github.com/jgarff/rpi_ws281x#limitations) of each outlined in the native library documentation.  You cannot use two controllers at the same time.
+
 
 ---
 ### GetController
