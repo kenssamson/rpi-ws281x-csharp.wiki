@@ -97,4 +97,5 @@ Parameter | Type | Description | Default | Example
 
 Get a reference to an existing [Controller](controller-class).  Returns **null** if the controller doesn't exist.
 
+<a href="https://github.com/kenssamson/rpi-ws281x-csharp/wiki/settings-class">Back To Top</a>
 [^](#)
