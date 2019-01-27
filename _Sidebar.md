@@ -6,6 +6,7 @@ API Reference
 [LED](led-class)  
 [Controller](controller-class)  
 [Settings](settings-class)
+[WS281x](ws281x-class)
 
 ### Enums
 [Controller Types](controller-type-enum)  
