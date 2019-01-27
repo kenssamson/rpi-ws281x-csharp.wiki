@@ -1,5 +1,9 @@
 Allows for easy updating to the LED Pixel Strip connected to the controller.  Changes made to the LED strip are performed the next time the Render(ws281x-class#render) procedure in the device classed is executed.
 
+### Procedures
+[SetAllColor](#SetAllColor) | [SetLEDColor](#SetLEDColor) | [Reset](#Reset)
+
+---
 ## Properties
 
 Name | Type | Description
