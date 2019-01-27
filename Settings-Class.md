@@ -1,5 +1,12 @@
 Configuration Settings for initializing an LED Strip
 
+### Constructors
+[Settings](#class-constructor) | [CreateDefaultSettings](#static-constructor)
+
+### Procedures
+[SetGammaCorrection](#SetGammaCorrection) | [AddController](#AddController) | [GetController](#GetController)
+
+---
 ## Constants
 
 Name | Value | Description
