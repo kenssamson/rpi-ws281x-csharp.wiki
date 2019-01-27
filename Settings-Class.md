@@ -77,7 +77,7 @@ Parameter | Type | Description | Default | Example
 **ledCount** | int | Number of LEDs on strip | _required_ | 10
 **stripType** | [StripType](strip-type-enum) | Defines the ordering of the colors | Unknown | WS2811_STRIP_RGB
 
-*Should only be used with 40-PIN models. Uses preferred GPIO pin based on controller type. Uses default values for non-listed options.*
+*Option Two should only be used with 40-PIN models. Uses preferred GPIO pin based on controller type. Uses default values for non-listed options.*
 
 Returns a new [Controller](controller-class) object if successful. Returns **null** if the object cannot be created.
 
