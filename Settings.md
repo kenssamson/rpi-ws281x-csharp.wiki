@@ -1,6 +1,7 @@
 # Settings Class
 Contains the configuration information for controlling the LEDs.
 
+
 ## Properties
 
 ### Target Frequency 
