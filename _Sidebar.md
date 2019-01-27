@@ -1,4 +1,4 @@
-Contents
+API Reference
 ----
 ### Classes
 [Settings](settings-class)
