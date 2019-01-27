@@ -1,4 +1,3 @@
-# Settings Class
 Configuration Settings for initializing the LED Strip
 
 ## Constants
