@@ -84,6 +84,7 @@ Returns a new [Controller](controller-class) object if successful. Returns **nul
 
 The LED strips can be controlled using various methods. Two LED strips can be controlled when using PWM. Only one strip can be controlled using PCM or SPI.  Before deciding which method to use, review the [limitations](https://github.com/jgarff/rpi_ws281x#limitations) of each outlined in the native library documentation.  You cannot use two controllers at the same time.
 
+[^](#)
 
 ---
 ### GetController
@@ -95,3 +96,5 @@ Parameter | Type | Description | Default | Example
 **controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | PWM0 |PWM1
 
 Get a reference to an existing [Controller](controller-class).  Returns **null** if the controller doesn't exist.
+
+[^](#)
