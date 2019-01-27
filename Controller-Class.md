@@ -1,4 +1,4 @@
-Represents the controller which communicates with the LED Pixel Strips
+Allows for easy updating to the LED Pixel Strip connected to the controller.  Changes made to the LED strip are performed the next time the Render(ws281x-class#render) procedure in the device classed is executed.
 
 ## Properties
 
@@ -35,3 +35,12 @@ ledID | the LED to be updated with the new color (0 based index)
 color | The [Color](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.color?view=netcore-2.2) to be applied to the selected LED
 
 Applies the Color value to the selected LED on the strip. Execute the [Render](ws281x-class#render) procedure in the device class to apply the change.
+
+---
+### Reset
+```cs
+void Reset()
+```
+
+Turns off all the LEDs on the strip. Execute the [Render](ws281x-class#render) procedure in the device class to apply the change.
+
