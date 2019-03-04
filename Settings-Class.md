@@ -69,13 +69,15 @@ Parameter | Type | Description | Default | Example
 
 #### Option Two
 ```cs
-Controller AddController(ControllerType controllerType, int ledCount, StripType stripType)
+Controller AddController(ControllerType controllerType, int ledCount, StripType stripType, byte brightness, bool invert)
 ```
 Parameter | Type | Description | Default | Example
 --- | --- | --- | --- | ---
 **controllerType** | [ControllerType](controller-type-enum) | Control mechanism used to drive the LEDs | *required* |PWM1
 **ledCount** | int | Number of LEDs on strip | _required_ | 10
 **stripType** | [StripType](strip-type-enum) | Defines the ordering of the colors | Unknown | WS2811_STRIP_RGB
+**brightness** | byte | Sets the brightness of the LEDs (0 = darkest, 255 = brightest) | 255 | 255
+**invert** | bool | When using NPN transistor level shifts, set to true to invert the signal | false | true
 
 *Option Two should only be used with 40-PIN models. Uses preferred GPIO pin based on controller type. Uses default values for non-listed options.*
 
