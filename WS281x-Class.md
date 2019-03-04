@@ -52,8 +52,12 @@ Controller controller = device.GetController(ControllerType.PWM0);
 ---
 ### Render
 ```cs
-Render()
+Render(bool force)
 ```
+Parameter | Type | Description | Default
+--- | --- | --- | ---
+**force** | boolean | Set to **true** to force Rendering LEDs | false
+
 Applies any changes made to the controllers and updates LED Pixel Strips to show the result. Throws a [WS281xException](ws281xexception-class) if an error occurs during the rendering.
 
 <details>
