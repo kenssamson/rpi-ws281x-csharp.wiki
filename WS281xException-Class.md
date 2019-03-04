@@ -19,6 +19,11 @@ Error Number | Error Code | Error Message
 -13 | WS2811_ERROR_SPI_SETUP | Unable to initialize SPI
 -14 | WS2811_ERROR_SPI_TRANSFER | SPI transfer error
 
+## Properties
+
+* ws2811_return_t **ErrorNumber** - Error code returned by C library
+* string **ErrorCode** - ws2811_return_t name as string
+
 ## Procedures
 
 # GetErrorMessage
@@ -27,4 +32,17 @@ Error Number | Error Code | Error Message
 ```
 Returns the error message associated with the returned error code.
 
+<details>
+<summary><b>Example</b></summary>
+
+```cs
+try {
+  ...
+}
+catch (WS281xException ex) {
+  var errorMessage = WS281xException.GetErrorMessage(ex.ErrorNumber);
+}
+```
+
+</details>
 
